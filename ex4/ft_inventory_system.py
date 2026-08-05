@@ -7,15 +7,19 @@
 #   By: loandria <loandria@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/19 03:04:05 by loandria            #+#    #+#            #
-#   Updated: 2026/06/18 03:34:01 by loandria           ###   ########.fr      #
+#   Updated: 2026/08/05 19:03:33 by loandria           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import sys
 
 
-def ft_inventory_system():
+def ft_inventory_system() -> None:
     print("=== Inventory System Analysis ===")
+    if len(sys.argv) == 1:
+        print("No arguments provided! Usage: Python <item_name>:<quantity>")
+        return
+
     inventory = {}
 
     for arg in sys.argv[1:]:
@@ -24,6 +28,7 @@ def ft_inventory_system():
             continue
 
         item, quantity_str = arg.split(':', 1)
+        print(item, quantity_str)
         item = item.strip()
         quantity_str = quantity_str.strip()
 
@@ -46,13 +51,27 @@ def ft_inventory_system():
     total_qty = sum(inventory.values())
     print(f"Total quantity of the {len(items)} items: {total_qty}")
 
-    for item, qty in inventory.items():
+    for item in inventory:
+        qty = inventory[item]
         percentage = (qty / total_qty) * 100 if total_qty > 0 else 0
         print(f"Item {item} represents {percentage:.1f}%")
 
     if inventory:
-        most_item = max(inventory, key=inventory.get)
-        least_item = min(inventory, key=inventory.get)
+        first_item = list(inventory.keys())[0]
+        most_item = first_item
+        least_item = first_item
+        max_qty = inventory[first_item]
+        min_qty = inventory[first_item]
+
+        for item in inventory:
+            qty = inventory[item]
+            if qty > max_qty:
+                max_qty = qty
+                most_item = item
+            if qty < min_qty:
+                min_qty = qty
+                least_item = item
+
         print(
             f"Item most abundant: {most_item} "
             f"with quantity {inventory[most_item]}"
@@ -70,44 +89,3 @@ def ft_inventory_system():
 
 if __name__ == "__main__":
     ft_inventory_system()
-
-
-# $> python3 ft_inventory_system.py sword:1 potion:5
-# shield:2 armor:3 helmet:1 sword:2 hello key:value
-# === Inventory System Analysis ===
-# Redundant item 'sword' - discarding
-# Error - invalid parameter 'hello'
-# Quantity error for 'key': invalid literal for int() with base 10: 'value'
-# Got inventory:
-# {'sword': 1, 'potion': 5, 'shield': 2, 'armor': 3, 'helmet': 1}
-# Item list: ['sword', 'potion', 'shield', 'armor', 'helmet']
-# Total quantity of the 5 items: 12
-# Item sword represents 8.3%
-# Item potion represents 41.7%
-# Item shield represents 16.7%
-# Item armor represents 25.0%
-# Item helmet represents 8.3%
-# Item most abundant: potion with quantity 5
-# Item least abundant: sword with quantity 1
-# Updated inventory: {'sword': 1, 'potion':
-# 5, 'shield': 2, 'armor': 3, 'helmet': 1, 'magic_item': 1}
-
-
-# === Inventory System Analysis ===
-# Redundant item 'sword' - discarding
-# Error - invalid parameter 'hello'
-# Quantity error for 'key': invalid literal for int() with base 10: 'value'
-# Got inventory: {'sword': 1, 'potion': 5,
-# 'shield': 2, 'armor': 3, 'helmet': 1}
-# Item list: ['sword', 'potion',
-# 'shield', 'armor', 'helmet']
-# Total quantity of the 5 items: 12
-# Item sword represents 8.3%
-# Item potion represents 41.7%
-# Item shield represents 16.7%
-# Item armor represents 25.0%
-# Item helmet represents 8.3%
-# Item most abundant: potion with quantity 5
-# Item least abundant: sword with quantity 1
-# Updated inventory: {'sword': 1, 'potion': 5, 'shield': 2,
-# 'armor': 3, 'helmet': 1, 'magic_item': 1}

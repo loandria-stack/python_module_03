@@ -7,14 +7,14 @@
 #   By: loandria <loandria@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/19 01:55:44 by loandria            #+#    #+#            #
-#   Updated: 2026/06/18 00:20:30 by loandria           ###   ########.fr      #
+#   Updated: 2026/07/01 13:42:16 by loandria           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import sys
 
 
-def ft_command_quest():
+def ft_command_quest() -> None:
     print("=== Command Quest ===")
     print(f"Program name: {sys.argv[0]}")
     if len(sys.argv) == 1:

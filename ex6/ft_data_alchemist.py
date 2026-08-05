@@ -7,54 +7,35 @@
 #   By: loandria <loandria@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/19 03:31:25 by loandria            #+#    #+#            #
-#   Updated: 2026/05/19 03:37:46 by loandria           ###   ########.fr      #
+#   Updated: 2026/08/04 12:11:31 by loandria           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import random
 
 
-def ft_data_alchemist():
-    print("=== Game Data Alchemist ===")
-    random.seed(42)
-
+def ft_data_alchemist() -> None:
+    print("=== Game Data Alchemist ===\n")
     players = ["Alice", "bob", "Charlie", "dylan",
                "Emma", "Gregory", "john", "kevin", "Liam"]
     print(f"Initial list of players: {players}")
-
-    capitalized_players = [player.capitalize() for player in players]
-    print(f"New list with all names capitalized: {capitalized_players}")
-
-    filtered_players = [player for player in players if player[0].isupper()]
-    print(f"New list of capitalized names only: {filtered_players}")
-
-    scores = {player: random.randint(0, 1000)
-              for player in capitalized_players}
-    print(f"Score dict: {scores}")
-
-    average_score = sum(scores.values()) / len(scores) if scores else 0
-    print(f"Score average is {average_score:.2f}")
-
-    high_scores = {player: score for player,
-                   score in scores.items() if score > average_score}
-    print(f"High scores: {high_scores}")
+    player_len = len(players)
+    capitalized_name = [name.capitalize() for name in players]
+    only_capitalized = [
+        name_c for name_c in players if name_c == name_c.capitalize()
+        ]
+    full_dict = {i: random.randint(1, 1000) for i in players}
+    sum_total = sum(full_dict[key] for key in full_dict)
+    av_score = sum_total / player_len
+    new_dict = {
+        key: full_dict[key] for key in full_dict if full_dict[key] > av_score
+        }
+    print(f"New list with all names capitalized: {capitalized_name}")
+    print(f"New list of capitalized names only: {only_capitalized}\n")
+    print(f"Score dict: {full_dict}")
+    print(f"Score average is {av_score:.2f}")
+    print(f"High scores: {new_dict}")
 
 
 if __name__ == "__main__":
     ft_data_alchemist()
-
-#     === Game Data Alchemist ===
-# Initial list of players: ['Alice', 'bob', 'Charlie', 'dylan', 'Emma',
-# 'Gregory', 'john', 'kevin', 'Liam
-# ']
-# New list with all names capitalized: ['Alice', 'Bob', 'Charlie', 'Dylan',
-# 'Emma', 'Gregory', 'John', '
-# Kevin', 'Liam']
-# New list of capitalized names only: ['Alice', 'Charlie',
-# 'Emma', 'Gregory', 'Liam']
-# Score dict: {'Alice': 263, 'Bob': 666, 'Charlie': 907,
-# 'Dylan': 170, 'Emma': 568, 'Gregory': 446, 'John
-# ': 90, 'Kevin': 527, 'Liam': 54}
-# Score average is 410.11
-# High scores: {'Bob': 666, 'Charlie': 907,
-# 'Emma': 568, 'Gregory': 446, 'Kevin': 527}

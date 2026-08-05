@@ -7,25 +7,25 @@
 #   By: loandria <loandria@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/19 02:02:49 by loandria            #+#    #+#            #
-#   Updated: 2026/06/18 01:10:15 by loandria           ###   ########.fr      #
+#   Updated: 2026/08/05 18:42:44 by loandria           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import sys
 
 
-def ft_score_analytics():
+def ft_score_analytics() -> None:
     print("=== Player Score Analytics ===")
     if len(sys.argv) == 1:
         print("No scores provided. Usage: ", end="")
         print("python3 ft_score_analytics.py <score1> <score2> ...")
         return
 
-    scores = []
+    scores: list[int] = []
     for arg in sys.argv[1:]:
         try:
             score = int(arg)
-            scores.append(score)
+            scores += [score]
         except ValueError:
             print(f"Invalid parameter: '{arg}'")
 
@@ -51,23 +51,7 @@ def ft_score_analytics():
 
 
 if __name__ == "__main__":
-    ft_score_analytics()
-
-# === Player Score Analytics ===
-# Scores processed: [1500, 2300, 1800, 2100, 1950]
-# Total players: 5
-# Total score: 9650
-# Average score: 1930.0
-# High score: 2300
-# Low score: 1500
-# Score range: 800
-# $> python3 ft_score_analytics.py
-# === Player Score Analytics ===
-# No scores provided. Usage:
-# python3 ft_score_analytics.py <score1> <score2> ...
-# $> python3 ft_score_analytics.py ab ac
-# === Player Score Analytics ===
-# Invalid parameter: 'ab'
-# Invalid parameter: 'ac'
-# No scores provided. Usage:
-# python3 ft_score_analytics.py <score1> <score2> ...
+    try:
+        ft_score_analytics()
+    except BaseException as e:
+        print(e)
